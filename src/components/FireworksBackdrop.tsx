@@ -1,0 +1,133 @@
+import React, { useEffect, useRef } from 'react';
+import { useReducedMotion } from 'motion/react';
+
+interface Particle {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  alpha: number;
+  decay: number;
+  radius: number;
+  color: string;
+}
+
+const ROYAL_COLORS = ['#F6E3A1', '#D4AF37', '#F59E0B', '#EA580C', '#FDE68A'];
+
+interface FireworksBackdropProps {
+  intensity?: 'subtle' | 'celebration';
+  className?: string;
+}
+
+export const FireworksBackdrop: React.FC<FireworksBackdropProps> = ({
+  intensity = 'subtle',
+  className = '',
+}) => {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let rafId = 0;
+    let width = 0;
+    let height = 0;
+    const particles: Particle[] = [];
+
+    const resize = () => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = parent.clientWidth;
+      height = parent.clientHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const spawnBurst = (cx?: number, cy?: number) => {
+      if (width <= 0 || height <= 0) return;
+      const x = cx ?? width * (0.14 + Math.random() * 0.72);
+      const y = cy ?? height * (0.12 + Math.random() * 0.45);
+      const count = intensity === 'celebration' ? 42 : 28;
+      const baseColor = ROYAL_COLORS[Math.floor(Math.random() * ROYAL_COLORS.length)];
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18;
+        const speed = (intensity === 'celebration' ? 1.5 : 1.1) + Math.random() * 2.4;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 0.92,
+          decay: 0.011 + Math.random() * 0.01,
+          radius: 1.3 + Math.random() * 1.7,
+          color: i % 3 === 0 ? '#F6E3A1' : baseColor,
+        });
+      }
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    // Initial festive bursts
+    spawnBurst(width * 0.25, height * 0.26);
+    window.setTimeout(() => spawnBurst(width * 0.75, height * 0.24), 450);
+
+    const spawnIntervalMs = intensity === 'celebration' ? 950 : 1550;
+    const intervalId = window.setInterval(() => {
+      spawnBurst();
+    }, spawnIntervalMs);
+
+    const tick = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.028; // gentle gravity
+        p.vx *= 0.985;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0.02) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearInterval(intervalId);
+      window.removeEventListener('resize', resize);
+    };
+  }, [intensity, prefersReducedMotion]);
+
+  if (prefersReducedMotion) return null;
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}
+    />
+  );
+};

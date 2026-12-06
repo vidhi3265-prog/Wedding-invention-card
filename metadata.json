@@ -1,0 +1,6 @@
+{
+  "name": "Royal Ram-Sita Vivah — Wedding Invitation",
+  "description": "An interactive Ayodhya-inspired digital Hindu wedding invitation celebrating Raghav & Vaidehi with trilingual support, ceremony animations, classical soundscape, and RSVP management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
