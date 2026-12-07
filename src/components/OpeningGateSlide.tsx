@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Volume2, VolumeX } from 'lucide-react';
@@ -40,9 +41,12 @@ export const OpeningGateSlide: React.FC<OpeningGateSlideProps> = ({
 
   const handleOpen = () => {
     if (isOpeningDoors) return;
+
     audioEngine.playBrassTap();
     setIsOpeningDoors(true);
+
     const delayMs = prefersReducedMotion ? 140 : 1200;
+
     window.setTimeout(() => {
       onOpenInvitation();
     }, delayMs);
@@ -53,7 +57,7 @@ export const OpeningGateSlide: React.FC<OpeningGateSlideProps> = ({
       className="relative min-h-screen w-full overflow-hidden bg-[#26060B] text-[#FBF4E4] flex flex-col justify-between"
       style={{ perspective: '1600px' }}
     >
-      {/* Golden Mandap & Fireworks Revealed Behind the Carved Doors */}
+      {/* Golden Mandap and Celebration Behind the Doors */}
       <div className="absolute inset-0 z-0">
         <ResilientImage
           src={weddingData.images.royalMandapHero}
@@ -61,11 +65,16 @@ export const OpeningGateSlide: React.FC<OpeningGateSlideProps> = ({
           className="h-full w-full object-cover opacity-55"
           fallbackTitle={weddingData.sanskritInvocation}
         />
+
         <div className="absolute inset-0 bg-gradient-to-b from-[#2A070D]/80 via-[#3B0B13]/45 to-[#22050A]/90" />
-        <FireworksBackdrop intensity="celebration" />
+
+        <FireworksBackdrop
+          intensity="celebration"
+          active={isOpeningDoors}
+        />
       </div>
 
-      {/* Visible Carved Left Royal Palace Door */}
+      {/* Left Royal Palace Door */}
       <motion.div
         aria-hidden="true"
         initial={{ x: '0%', rotateY: 0 }}
@@ -80,14 +89,13 @@ export const OpeningGateSlide: React.FC<OpeningGateSlideProps> = ({
         <div className="h-full w-full p-4 sm:p-8 lg:p-12 flex items-center justify-end">
           <div className="relative h-[86%] w-full max-w-md rounded-tl-[8rem] border-2 border-[#D4AF37]/50 bg-[#320810]/65 p-3 sm:p-5">
             <div className="h-full w-full rounded-tl-[7rem] border border-[#D4AF37]/35 flex items-center justify-end pr-3 sm:pr-6">
-              {/* Ornate Carved Panel Grid */}
               <div className="hidden sm:grid grid-cols-2 gap-3 w-2/3 h-3/4 opacity-40 mr-6">
                 <div className="border border-[#D4AF37]/60 rounded-t-full" />
                 <div className="border border-[#D4AF37]/60 rounded-t-full" />
                 <div className="border border-[#D4AF37]/60 rounded-md" />
                 <div className="border border-[#D4AF37]/60 rounded-md" />
               </div>
-              {/* Brass Ring Knocker */}
+
               <div className="flex flex-col items-center gap-1">
                 <div className="h-4 w-4 rounded-full bg-[#D4AF37] shadow-md" />
                 <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-full border-[3px] border-[#E5C158] bg-[#24050A]/80 shadow-lg" />
@@ -97,7 +105,7 @@ export const OpeningGateSlide: React.FC<OpeningGateSlideProps> = ({
         </div>
       </motion.div>
 
-      {/* Visible Carved Right Royal Palace Door */}
+      {/* Right Royal Palace Door */}
       <motion.div
         aria-hidden="true"
         initial={{ x: '0%', rotateY: 0 }}
@@ -112,11 +120,11 @@ export const OpeningGateSlide: React.FC<OpeningGateSlideProps> = ({
         <div className="h-full w-full p-4 sm:p-8 lg:p-12 flex items-center justify-start">
           <div className="relative h-[86%] w-full max-w-md rounded-tr-[8rem] border-2 border-[#D4AF37]/50 bg-[#320810]/65 p-3 sm:p-5">
             <div className="h-full w-full rounded-tr-[7rem] border border-[#D4AF37]/35 flex items-center justify-start pl-3 sm:pl-6">
-              {/* Brass Ring Knocker */}
               <div className="flex flex-col items-center gap-1">
                 <div className="h-4 w-4 rounded-full bg-[#D4AF37] shadow-md" />
                 <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-full border-[3px] border-[#E5C158] bg-[#24050A]/80 shadow-lg" />
               </div>
+
               <div className="hidden sm:grid grid-cols-2 gap-3 w-2/3 h-3/4 opacity-40 ml-6">
                 <div className="border border-[#D4AF37]/60 rounded-t-full" />
                 <div className="border border-[#D4AF37]/60 rounded-t-full" />
@@ -128,7 +136,7 @@ export const OpeningGateSlide: React.FC<OpeningGateSlideProps> = ({
         </div>
       </motion.div>
 
-      {/* Luminous Golden Seam Bloom when Doors Part */}
+      {/* Golden Light when Doors Open */}
       <motion.div
         aria-hidden="true"
         initial={{ opacity: 0.25, scaleX: 1 }}
@@ -140,13 +148,12 @@ export const OpeningGateSlide: React.FC<OpeningGateSlideProps> = ({
         className="pointer-events-none fixed inset-y-0 left-1/2 z-10 w-2 -translate-x-1/2 bg-gradient-to-b from-transparent via-[#F6E3A1] to-transparent blur-md"
       />
 
-      {/* Subtle Floating Petals & Soft Top Fireworks Glow */}
+      {/* Floating Petals */}
       <div className="pointer-events-none fixed inset-0 z-10">
-        <FireworksBackdrop intensity="subtle" />
         <FloatingPetals variant="gold-maroon" />
       </div>
 
-      {/* Top Bar Controls inside Opening Screen */}
+      {/* Welcome Screen Controls */}
       <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between px-4 pt-5 sm:px-8">
         <span className="text-xs sm:text-sm tracking-widest text-[#F0D9A6]">
           {weddingData.ganeshaInvocation[language]}
@@ -163,11 +170,10 @@ export const OpeningGateSlide: React.FC<OpeningGateSlideProps> = ({
                 key={lang}
                 type="button"
                 onClick={() => onLanguageChange(lang)}
-                className={`px-2.5 py-1 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  language === lang
+                className={`px-2.5 py-1 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${language === lang
                     ? 'bg-[#D4AF37] text-[#24060B] font-semibold'
                     : 'text-[#F3EAD8]/85 hover:text-white'
-                }`}
+                  }`}
               >
                 {t.languageNames[lang]}
               </button>
@@ -186,12 +192,14 @@ export const OpeningGateSlide: React.FC<OpeningGateSlideProps> = ({
             ) : (
               <VolumeX className="h-3.5 w-3.5 text-[#EBD6A7]" />
             )}
-            <span className="hidden sm:inline">{isMusicPlaying ? t.musicOn : t.musicOff}</span>
+            <span className="hidden sm:inline">
+              {isMusicPlaying ? t.musicOn : t.musicOff}
+            </span>
           </button>
         </div>
       </div>
 
-      {/* Central Wax-Seal Kankotri Medallion Over the Doors */}
+      {/* Central Wax-Seal Invitation Card */}
       <main className="relative z-20 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-4 py-6 text-center">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
@@ -211,6 +219,7 @@ export const OpeningGateSlide: React.FC<OpeningGateSlideProps> = ({
           <p className="mt-2 font-display text-base sm:text-lg font-semibold text-[#5C1420]">
             {t.opening.shlokaLine}
           </p>
+
           <p className="mt-1 text-xs sm:text-sm text-[#664A3E] max-w-md mx-auto leading-relaxed">
             {t.opening.shlokaMeaning}
           </p>
@@ -229,16 +238,18 @@ export const OpeningGateSlide: React.FC<OpeningGateSlideProps> = ({
           <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-wide text-[#4A0D17] text-balance">
             {weddingData.groom.firstName[language]} &amp; {weddingData.bride.firstName[language]}
           </h1>
+
           <p className="mt-2 text-sm sm:text-base font-medium text-[#5C4137] max-w-md mx-auto">
             {t.opening.subtitle}
           </p>
+
           <p className="mt-1 text-xs sm:text-sm font-semibold text-[#8D6321]">
             {weddingData.weddingDateDisplay[language]}
             <span aria-hidden="true"> · </span>
             {weddingData.vikramSamvat[language]}
           </p>
 
-          {/* Interactive Royal Wax Seal Button */}
+          {/* Existing Red Wax-Seal Button */}
           <div className="mt-6 flex flex-col items-center gap-2.5">
             <motion.button
               type="button"
@@ -250,12 +261,19 @@ export const OpeningGateSlide: React.FC<OpeningGateSlideProps> = ({
               className="group relative flex flex-col items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8C1D24] disabled:opacity-75"
             >
               <RoyalWaxSeal className="h-22 w-22 sm:h-24 sm:w-24 drop-shadow-[0_10px_18px_rgba(92,20,32,0.45)] transition-transform" />
+
               <span className="mt-2 rounded-lg bg-[#5C1420] px-6 py-2.5 text-sm sm:text-base font-semibold text-[#FBF4E4] shadow-md group-hover:bg-[#7A1B2B] transition-colors whitespace-nowrap">
                 {t.opening.openButton}
               </span>
             </motion.button>
-            <p className="text-xs font-medium text-[#664A3E]">{t.opening.sealCaption}</p>
-            <p className="text-[11px] text-[#7A5E50]">{t.opening.audioHint}</p>
+
+            <p className="text-xs font-medium text-[#664A3E]">
+              {t.opening.sealCaption}
+            </p>
+
+            <p className="text-[11px] text-[#7A5E50]">
+              {t.opening.audioHint}
+            </p>
           </div>
         </motion.div>
       </main>
