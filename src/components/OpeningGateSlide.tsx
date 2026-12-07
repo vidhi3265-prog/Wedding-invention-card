@@ -171,8 +171,8 @@ export const OpeningGateSlide: React.FC<OpeningGateSlideProps> = ({
                 type="button"
                 onClick={() => onLanguageChange(lang)}
                 className={`px-2.5 py-1 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${language === lang
-                    ? 'bg-[#D4AF37] text-[#24060B] font-semibold'
-                    : 'text-[#F3EAD8]/85 hover:text-white'
+                  ? 'bg-[#D4AF37] text-[#24060B] font-semibold'
+                  : 'text-[#F3EAD8]/85 hover:text-white'
                   }`}
               >
                 {t.languageNames[lang]}
@@ -208,7 +208,7 @@ export const OpeningGateSlide: React.FC<OpeningGateSlideProps> = ({
             scale: isOpeningDoors ? 1.05 : 1,
           }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-xl overflow-hidden rounded-2xl border-2 border-[#D4AF37]/80 bg-gradient-to-b from-[#FCF5E5] via-[#F7EAD0] to-[#EFE0BE] px-6 pb-8 pt-4 sm:px-10 sm:pb-9 text-[#2B1713] shadow-[0_26px_70px_rgba(0,0,0,0.65)]"
+          className="opening-gate-card relative w-full max-w-xl overflow-hidden rounded-2xl border-2 border-[#D4AF37]/80 bg-gradient-to-b from-[#FCF5E5] via-[#F7EAD0] to-[#EFE0BE] px-6 pb-8 pt-4 sm:px-10 sm:pb-9 text-[#2B1713] shadow-[0_26px_70px_rgba(0,0,0,0.65)]"
         >
           <MarigoldToran className="w-full h-8 mb-2" />
 

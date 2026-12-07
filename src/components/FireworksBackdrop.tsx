@@ -41,7 +41,7 @@ export const FireworksBackdrop: React.FC<FireworksBackdropProps> = ({
     let rafId = 0;
     let width = 0;
     let height = 0;
-    let secondBurstTimeout: number | undefined;
+    let secondBurstTimeout: number | undefined; let thirdBurstTimeout: number | undefined;
 
     const particles: Particle[] = [];
 
@@ -65,7 +65,7 @@ export const FireworksBackdrop: React.FC<FireworksBackdropProps> = ({
       const x = cx ?? width * (0.14 + Math.random() * 0.72);
       const y = cy ?? height * (0.12 + Math.random() * 0.45);
 
-      const count = intensity === 'celebration' ? 48 : 28;
+      const count = intensity === 'celebration' ? 76 : 32;
       const baseColor =
         ROYAL_COLORS[Math.floor(Math.random() * ROYAL_COLORS.length)];
 
@@ -74,7 +74,7 @@ export const FireworksBackdrop: React.FC<FireworksBackdropProps> = ({
           (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18;
 
         const speed =
-          (intensity === 'celebration' ? 1.8 : 1.1) +
+          (intensity === 'celebration' ? 2.2 : 1.1) +
           Math.random() * 2.4;
 
         particles.push({
@@ -83,8 +83,8 @@ export const FireworksBackdrop: React.FC<FireworksBackdropProps> = ({
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           alpha: 0.95,
-          decay: 0.011 + Math.random() * 0.01,
-          radius: 1.3 + Math.random() * 1.8,
+          decay: intensity === 'celebration' ? 0.008 + Math.random() * 0.008 : 0.011 + Math.random() * 0.01,
+          radius: intensity === 'celebration' ? 1.6 + Math.random() * 2.2 : 1.3 + Math.random() * 1.8,
           color: i % 3 === 0 ? '#F6E3A1' : baseColor,
         });
       }
@@ -99,9 +99,14 @@ export const FireworksBackdrop: React.FC<FireworksBackdropProps> = ({
 
     secondBurstTimeout = window.setTimeout(() => {
       spawnBurst(width * 0.5, height * 0.3);
-    }, 350);
+      spawnBurst(width * 0.82, height * 0.38);
+    }, 260);
 
-    const spawnIntervalMs = intensity === 'celebration' ? 500 : 1550;
+    thirdBurstTimeout = window.setTimeout(() => {
+      spawnBurst(width * 0.5, height * 0.18);
+    }, 620);
+
+    const spawnIntervalMs = intensity === 'celebration' ? 850 : 1550;
 
     const intervalId = window.setInterval(() => {
       spawnBurst();
@@ -127,6 +132,8 @@ export const FireworksBackdrop: React.FC<FireworksBackdropProps> = ({
         ctx.save();
         ctx.globalAlpha = Math.max(0, p.alpha);
         ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = intensity === 'celebration' ? 12 : 5;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fill();
@@ -142,6 +149,7 @@ export const FireworksBackdrop: React.FC<FireworksBackdropProps> = ({
       window.cancelAnimationFrame(rafId);
       window.clearInterval(intervalId);
       window.clearTimeout(secondBurstTimeout);
+      window.clearTimeout(thirdBurstTimeout);
       window.removeEventListener('resize', resize);
     };
   }, [active, intensity, prefersReducedMotion]);
