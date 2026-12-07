@@ -101,7 +101,6 @@ export default function App() {
   const [isMusicPlaying, setIsMusicPlaying] = useState<boolean>(false);
   const [rsvpEntries, setRsvpEntries] = useState<RsvpEntry[]>(() => loadRsvps());
   const [isOrganizerOpen, setIsOrganizerOpen] = useState<boolean>(false);
-  const [dismissedGuideSlides, setDismissedGuideSlides] = useState<number[]>([]);
   const guestName = getGuestNameFromUrl();
   const touchStartX = useRef<number | null>(null);
   const prevSlideRef = useRef<number>(0);
@@ -215,10 +214,6 @@ export default function App() {
 
     if (Math.abs(delta) < 55) return;
 
-    // Dismiss the hint only on the slide the visitor has actually swiped.
-    setDismissedGuideSlides((previous) =>
-      previous.includes(currentSlide) ? previous : [...previous, currentSlide]
-    );
 
     if (delta < 0) {
       if (currentSlide === 0) {
@@ -267,7 +262,7 @@ export default function App() {
         <SwipeGuide
           currentSlide={currentSlide}
           prefersReducedMotion={prefersReducedMotion}
-          visible={!dismissedGuideSlides.includes(currentSlide)}
+          visible={true}
         />
       </div>
     );
@@ -337,7 +332,7 @@ export default function App() {
       <SwipeGuide
         currentSlide={currentSlide}
         prefersReducedMotion={prefersReducedMotion}
-        visible={!dismissedGuideSlides.includes(currentSlide)}
+        visible={true}
       />
 
       <OrganizerDashboardModal
